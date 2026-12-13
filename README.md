@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Panadería
 
 La [guía de presentación](./presentacion.md) reúne los pasos para explicar y
@@ -348,3 +349,7 @@ npm test
 Las pruebas necesitan Docker y crean un MySQL temporal independiente; no
 modifican los datos del proyecto. Algunas pruebas provocan errores
 intencionales para comprobar cómo responde la API.
+=======
+# Panaderia
+PVPanaderia
+>>>>>>> origin/main
