@@ -1,6 +1,13 @@
 
 # Panadería
 
+Este proyecto es un punto de venta para una panadería. Permite administrar
+categorías, productos, clientes y ventas, así como consultar las existencias
+y ejecutar diez consultas SQL.
+
+Utiliza una API con Node.js y Express, una base de datos MySQL con cinco
+tablas relacionadas y contenedores Docker para ejecutar la aplicación.
+
 La [guía de presentación](./presentacion.md) reúne los pasos para explicar y
 demostrar el proyecto.
 
