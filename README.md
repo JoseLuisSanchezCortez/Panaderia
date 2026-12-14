@@ -93,11 +93,28 @@ docker compose up -d --build
 docker compose ps
 ```
 
-Cuando ambos aparezcan como `healthy`, abre `http://localhost:3000/conexion`
-para comprobar la conexión. La API usa la dirección `db` dentro de la red de
-Docker y espera a que MySQL esté listo.
+Cuando la API y MySQL aparezcan como `healthy`, abre
+`http://localhost:3000/conexion` para comprobar la conexión. La API usa la
+dirección `db` dentro de la red de Docker y espera a que MySQL esté listo.
 
-Para detener ambos servicios sin borrar los datos:
+## Abrir MySQL en el navegador
+
+Con los servicios iniciados, abre `http://localhost:8080` para usar phpMyAdmin.
+Inicia sesión con el usuario `panaderia` y la contraseña de `MYSQL_PASSWORD`
+configurada en `compose.yaml`. La interfaz solo es accesible desde esta
+computadora.
+
+Puedes iniciar únicamente phpMyAdmin y MySQL con:
+
+```sh
+docker compose up -d phpmyadmin
+```
+
+Los cambios realizados en phpMyAdmin modifican la base de datos real del
+proyecto. Para registrar o modificar ventas, utiliza la API, que también
+ajusta las existencias.
+
+Para detener los servicios sin borrar los datos:
 
 ```sh
 docker compose down

@@ -19,6 +19,16 @@ services:
       retries: 20
       start_period: 30s
 
+  phpmyadmin:
+    image: phpmyadmin:5
+    environment:
+      PMA_HOST: db
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      db:
+        condition: service_healthy
+
   api:
     build: .
     environment:
