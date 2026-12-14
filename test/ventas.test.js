@@ -116,6 +116,37 @@ test('devuelve una lista vacía si no hay ventas', async () => {
   assert.deepEqual(await respuesta.json(), []);
 });
 
+test('una base nueva carga datos de ejemplo después de crear las tablas', async () => {
+  const esquema = path.resolve(__dirname, '../database.sql');
+  const ejemplos = path.resolve(__dirname, '../datos_ejemplo.sql');
+  const temporal = docker('run', '-d', '--rm',
+    '-e', 'MYSQL_DATABASE=panaderia', '-e', 'MYSQL_ROOT_PASSWORD=prueba_root',
+    '-v', `${esquema}:/docker-entrypoint-initdb.d/01-database.sql:ro`,
+    '-v', `${ejemplos}:/docker-entrypoint-initdb.d/02-datos-ejemplo.sql:ro`, 'mysql:8.4');
+  try {
+    let resultado;
+    for (let intento = 0; intento < 60; intento++) {
+      try {
+        resultado = docker('exec', '-e', 'MYSQL_PWD=prueba_root', temporal, 'mysql',
+          '-h', '127.0.0.1', '-u', 'root', '-D', 'panaderia', '-N', '-B', '-e',
+          `SELECT (SELECT COUNT(*) FROM categorias),
+                  (SELECT COUNT(*) FROM productos p JOIN categorias c ON p.categoria_id = c.id
+                   WHERE p.precio > 0 AND p.existencias > 0),
+                  (SELECT COUNT(*) FROM clientes), (SELECT COUNT(*) FROM ventas)`);
+        break;
+      } catch (error) {
+        if (intento === 59) {
+          throw new Error('MySQL con datos de ejemplo no pudo inicializarse.', { cause: error });
+        }
+        await esperar(1000);
+      }
+    }
+    assert.equal(resultado, '2\t3\t1\t0');
+  } finally {
+    docker('stop', temporal);
+  }
+});
+
 test('la migración conserva ventas existentes y agrega el estado', () => {
   sqlRoot(`CREATE DATABASE prueba_migracion;
            CREATE TABLE prueba_migracion.ventas (

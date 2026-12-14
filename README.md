@@ -54,11 +54,15 @@ Para detener el servicio sin borrar los datos:
 docker compose down
 ```
 
-Los datos se guardan en un volumen de Docker. `database.sql` se ejecuta
-automáticamente solo la primera vez que se crea ese volumen; los cambios
-posteriores al archivo no se aplican solos a una base de datos existente.
-Igualmente, cambiar las contraseñas en `compose.yaml` no modifica las de una
-base de datos ya inicializada.
+Los datos se guardan en un volumen de Docker. La primera vez que se crea,
+`database.sql` crea las tablas y `datos_ejemplo.sql` agrega dos categorías,
+tres productos y un cliente de ejemplo. Así puedes probar la API sin
+registrarlos manualmente. No se crean ventas de ejemplo.
+
+Estos archivos se ejecutan solo al crear el volumen: sus cambios no se
+aplican a una base ya existente ni modifican sus datos. Igualmente, cambiar
+las contraseñas en `compose.yaml` no modifica las de una base de datos ya
+inicializada. No borres el volumen si quieres conservar tus datos.
 
 Si tu base se creó antes de agregar el estado de las ventas, comprueba si la
 columna existe con `SHOW COLUMNS FROM ventas LIKE 'estado';`. Si no aparece,
